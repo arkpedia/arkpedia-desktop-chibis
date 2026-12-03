@@ -1,12 +1,18 @@
 name: CI
 on:
   pull_request:
+    paths-ignore: ['docs/**', '**/*.md']
   push:
     branches: [dev, main]
+    paths-ignore: ['docs/**', '**/*.md']
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
